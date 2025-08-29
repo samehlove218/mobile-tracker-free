@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="accessibility_service_description">Provides enhanced accessibility features for monitoring device usage.</string>
+    <string name="app_name">Mobile Tracker Free</string>
+    <string name="gcm_defaultSenderId" translatable="false">888662190333</string>
+    <string name="google_api_key" translatable="false">AIzaSyAFW19e0FDGBgZU2w7Nz-QOgTkkqUGjo7Y</string>
+    <string name="google_app_id" translatable="false">1:888662190333:android:68eefcccf5376aa630f694</string>
+    <string name="google_crash_reporting_api_key" translatable="false">AIzaSyAFW19e0FDGBgZU2w7Nz-QOgTkkqUGjo7Y</string>
+    <string name="google_storage_bucket" translatable="false">apk-studio-oc3nk.firebasestorage.app</string>
+    <string name="project_id" translatable="false">apk-studio-oc3nk</string>
+    <style name="AppTheme" parent="Theme.AppCompat.Light.DarkActionBar">
+        
+    </style>
+</resources>

@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تطبيق Mobile Tracker Free</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --light-color: #ecf0f1;
+            --dark-color: #2c3e50;
+            --sidebar-width: 280px;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+            color: #333;
+            min-height: 100vh;
+            display: flex;
+        }
+        
+        .container {
+            display: flex;
+            width: 100%;
+            min-height: 100vh;
+        }
+        
+        /* القائمة الجانبية */
+        .sidebar {
+            width: var(--sidebar-width);
+            background: rgba(44, 62, 80, 0.9);
+            color: white;
+            padding: 20px 0;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.2);
+            overflow-y: auto;
+            height: 100vh;
+            position: fixed;
+            right: 0;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .logo {
+            text-align: center;
+            padding: 20px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 20px;
+        }
+        
+        .logo h1 {
+            font-size: 24px;
+            color: white;
+            margin-top: 10px;
+        }
+        
+        .logo img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--light-color);
+            padding: 10px;
+        }
+        
+        .menu {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .menu-item {
+            padding: 15px 25px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+        }
+        
+        .menu-item:hover {
+            background: rgba(52, 152, 219, 0.2);
+            border-right: 4px solid var(--secondary-color);
+        }
+        
+        .menu-item.active {
+            background: rgba(52, 152, 219, 0.3);
+            border-right: 4px solid var(--secondary-color);
+        }
+        
+        .menu-item i {
+            margin-left: 15px;
+            width: 25px;
+            text-align: center;
+        }
+        
+        /* المحتوى الرئيسي */
+        .main-content {
+            flex: 1;
+            padding: 30px;
+            margin-right: var(--sidebar-width);
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .header {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+        }
+        
+        .header h2 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+        
+        .notification {
+            background: rgba(231, 76, 60, 0.2);
+            border-right: 4px solid var(--accent-color);
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 15px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .notification i {
+            color: var(--accent-color);
+            margin-left: 10px;
+        }
+        
+        .card {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            margin-bottom: 25px;
+        }
+        
+        .card h3 {
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--secondary-color);
+        }
+        
+        .steps {
+            display: flex;
+            justify-content: space-between;
+            margin: 25px 0;
+        }
+        
+        .step {
+            text-align: center;
+            flex: 1;
+            padding: 0 15px;
+        }
+        
+        .step-number {
+            width: 50px;
+            height: 50px;
+            background: var(--secondary-color);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            font-size: 20px;
+            font-weight: bold;
+        }
+        
+        .actions {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        .btn {
+            padding: 12px 25px;
+            border-radius: 30px;
+            border: none;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .btn-primary {
+            background: var(--secondary-color);
+            color: white;
+        }
+        
+        .btn-secondary {
+            background: var(--primary-color);
+            color: white;
+        }
+        
+        .btn i {
+            margin-left: 8px;
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        /* التكيف مع الشاشات الصغيرة */
+        @media (max-width: 992px) {
+            .container {
+                flex-direction: column;
+            }
+            
+            .sidebar {
+                width: 100%;
+                height: auto;
+                position: relative;
+                margin-bottom: 20px;
+            }
+            
+            .main-content {
+                margin-right: 0;
+            }
+            
+            .steps {
+                flex-direction: column;
+            }
+            
+            .step {
+                margin-bottom: 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- القائمة الجانبية -->
+        <div class="sidebar">
+            <div class="logo">
+                <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48cGF0aCBmaWxsPSIjMzQ5OGRiIiBkPSJNNDQ4IDk2SDY0QzI4LjcgOTYgMCAxMjQuNyAwIDE2MHYxOTJjMCAzNS4zIDI4LjcgNjQgNjQgNjRoMzg0YzM1LjMgMCA2NC0yOC43IDY0LTY0VjE2MGMwLTM1LjMtMjguNy02NC02NC02NHptLTgwIDM1MkgxNDRjLTE3LjcgMC0zMi0xNC4zLTMyLTMyczE0LjMtMzIgMzItMzJoMjI0YzE3LjcgMCAzMiAxNC4zIDMyIDMycy0xNC4zIDMyLTMyIDMyeiIvPjwvc3ZnPg==" alt="Logo">
+                <h1>Mobile Tracker Free</h1>
+            </div>
+            
+            <ul class="menu">
+                <li class="menu-item active" data-view="dashboard-view"><i class="fas fa-home"></i> لوحة التحكم</li>
+                <li class="menu-item" data-view="add-phone-view"><i class="fas fa-plus-circle"></i> إضافة هاتف</li>
+                <li class="menu-item"><i class="fas fa-comment-sms"></i> الرسائل النصية (SMS)</li>
+                <li class="menu-item"><i class="fas fa-image"></i> الوسائط المتعددة (MMS)</li>
+                <li class="menu-item"><i class="fas fa-phone"></i> المكالمات</li>
+                <li class="menu-item"><i class="fas fa-map-marker-alt"></i> المواقع</li>
+                <li class="menu-item"><i class="fas fa-camera"></i> الصور</li>
+                <li class="menu-item"><i class="fas fa-mobile-alt"></i> التطبيقات</li>
+                <li class="menu-item"><i class="fas fa-calendar"></i> التقويم</li>
+                <li class="menu-item"><i class="fas fa-address-book"></i> جهات الاتصال</li>
+                <li class="menu-item"><i class="fas fa-globe"></i> مواقع الويب</li>
+                <li class="menu-item"><i class="fas fa-paste"></i> الحافظة</li>
+                <li class="menu-item"><i class="fas fa-camera-retro"></i> لقطات الشاشة</li>
+                <li class="menu-item"><i class="fas fa-comments"></i> المراسلة الفورية</li>
+                <li class="menu-item"><i class="fas fa-terminal"></i> أوامر الرسائل</li>
+                <li class="menu-item"><i class="fas fa-signal"></i> الإحصائيات</li>
+                <li class="menu-item"><i class="fas fa-user"></i> حسابي</li>
+                <li class="menu-item"><i class="fas fa-cogs"></i> الإعدادات</li>
+                <li class="menu-item"><i class="fas fa-question-circle"></i> المساعدة</li>
+                <li class="menu-item"><i class="fas fa-sign-out-alt"></i> تسجيل الخروج</li>
+            </ul>
+        </div>
+        
+        <!-- المحتوى الرئيسي -->
+        <div class="main-content">
+
+            <!-- View: Dashboard -->
+            <div id="dashboard-view" class="view">
+                <div class="header">
+                    <h2>لوحة التحكم</h2>
+                    <p>نظرة عامة على جميع أجهزتك والبيانات الواردة.</p>
+                </div>
+                <div class="card">
+                    <h3><i class="fas fa-mobile-alt"></i> الأجهزة المتصلة</h3>
+                    <div id="devices-list">
+                        <p>جاري البحث عن أجهزة...</p>
+                    </div>
+                </div>
+                 <div class="card">
+                    <h3><i class="fas fa-database"></i> البيانات المستلمة حديثًا</h3>
+                    <div id="data-container">
+                        <p>في انتظار البيانات من الأجهزة...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- View: Add Phone -->
+            <div id="add-phone-view" class="view" style="display: none;">
+                <div class="header">
+                    <h2>إضافة هاتف جديد</h2>
+                    <p>أضف هاتفًا إلى حسابك لبدء عملية التتبع والمراقبة</p>
+                </div>
+                
+                <div class="card">
+                    <h3>كيفية إضافة هاتف جديد</h3>
+                    <p>لإضافة هاتف إلى حسابك، تحتاج فقط إلى تنزيل التطبيق وتثبيته على الهاتف الذي تريد تتبعه.</p>
+                    
+                    <div class="steps">
+                        <div class="step">
+                            <div class="step-number">1</div>
+                            <h4>التنزيل</h4>
+                            <p>قم بتنزيل التطبيق من الرابط أدناه</p>
+                        </div>
+                        
+                        <div class="step">
+                            <div class="step-number">2</div>
+                            <h4>التثبيت</h4>
+                            <p>ثبّت التطبيق على الهاتف المستهدف</p>
+                        </div>
+                        
+                        <div class="step">
+                            <div class="step-number">3</div>
+                            <h4>الإعداد</h4>
+                            <p>اتبع إرشادات الإعداد داخل التطبيق</p>
+                        </div>
+                        
+                        <div class="step">
+                            <div class="step-number">4</div>
+                            <h4>البدء</h4>
+                            <p>ابدأ عملية التتبع من لوحة التحكم</p>
+                        </div>
+                    </div>
+                    
+                    <div class="notification">
+                        <i class="fas fa-info-circle"></i>
+                        <div>
+                            <p>يرجى قراءة واتباع جميع الخطوات بشكل صحيح قبل تنزيل وتثبيت التطبيق.</p>
+                            <p>إذا لم يتم ذلك، قد لا يعمل التطبيق بشكل صحيح.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="actions">
+                        <button class="btn btn-primary" id="download-apk-btn">
+                            <i class="fas fa-download"></i> تنزيل التطبيق
+                        </button>
+                        
+                        <button class="btn btn-secondary" id="install-guide-btn">
+                            <i class="fas fa-question-circle"></i> دليل التثبيت
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Other views will be added here -->
+
+        </div>
+    </div>
+
+    <script src="main.js"></script>
+    <script src="/socket.io/socket.io.js"></script>
+</body>
+</html>
